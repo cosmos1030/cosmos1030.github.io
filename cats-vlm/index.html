@@ -408,53 +408,6 @@
   </div>
 </section>
 
-<!-- ── Setup ── -->
-<section class="section">
-  <div class="container">
-    <div class="section-label">Experimental Setup</div>
-    <h2 class="section-title">Models &amp; Datasets</h2>
-
-    <div class="setup-grid">
-      <div class="setup-card">
-        <div class="setup-icon"><i class="fas fa-robot"></i></div>
-        <h4>Models</h4>
-        <ul>
-          <li><strong>Qwen2.5-VL-Instruct</strong> — used for the main forgetting experiments (CIFAR classification)</li>
-          <li><strong>Qwen2-VL</strong> — used for the encoder analysis experiment (SAT spatial reasoning)</li>
-        </ul>
-      </div>
-      <div class="setup-card">
-        <div class="setup-icon"><i class="fas fa-database"></i></div>
-        <h4>Fine-tuning Datasets</h4>
-        <ul>
-          <li><strong>CIFAR-10</strong> — 10-class image classification; used as the new task to fine-tune on</li>
-          <li><strong>CIFAR-100</strong> — 100-class image classification; used as the new task to fine-tune on</li>
-          <li><strong>SAT</strong> — Spatial Aptitude Training; static &amp; dynamic spatial reasoning tasks used for the encoder experiment</li>
-        </ul>
-      </div>
-      <div class="setup-card">
-        <div class="setup-icon"><i class="fas fa-chart-bar"></i></div>
-        <h4>Evaluation Datasets</h4>
-        <ul>
-          <li><strong>CIFAR-10 / CIFAR-100</strong> — cross-domain evaluation to measure forgetting (train on one, test on the other)</li>
-          <li><strong>CV-Bench</strong> — visual reasoning benchmark for measuring cross-modal generalization</li>
-          <li><strong>MNIST</strong> — additional held-out classification benchmark in the encoder experiment</li>
-        </ul>
-      </div>
-      <div class="setup-card">
-        <div class="setup-icon"><i class="fas fa-cog"></i></div>
-        <h4>Training Details</h4>
-        <ul>
-          <li>4 × H800 GPUs, cosine LR scheduler</li>
-          <li>SFT LRs: 1e-6, 3e-6, 1e-5 &nbsp;|&nbsp; GRPO LRs: 1e-6, 3e-6</li>
-          <li>GRPO reward: answer format + classification accuracy</li>
-          <li>Encoder retraining: attentive pooler + Adam (lr=1e-3) for up to 15 epochs</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ── Results: SFT vs GRPO ── -->
 <section class="section">
   <div class="container">
@@ -577,6 +530,53 @@
         because it avoids forgetting at the system level, but because it preserves the integrity of foundational
         visual representations within the encoder.
       </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Setup ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">Experimental Setup</div>
+    <h2 class="section-title">Models &amp; Datasets</h2>
+
+    <div class="setup-grid">
+      <div class="setup-card">
+        <div class="setup-icon"><i class="fas fa-robot"></i></div>
+        <h4>Models</h4>
+        <ul>
+          <li><strong>Qwen2.5-VL-Instruct</strong> — used for the main forgetting experiments (CIFAR classification)</li>
+          <li><strong>Qwen2-VL</strong> — used for the encoder analysis experiment (SAT spatial reasoning)</li>
+        </ul>
+      </div>
+      <div class="setup-card">
+        <div class="setup-icon"><i class="fas fa-database"></i></div>
+        <h4>Fine-tuning Datasets</h4>
+        <ul>
+          <li><strong>CIFAR-10</strong> — 10-class image classification; used as the new task to fine-tune on</li>
+          <li><strong>CIFAR-100</strong> — 100-class image classification; used as the new task to fine-tune on</li>
+          <li><strong>SAT</strong> — Spatial Aptitude Training; static &amp; dynamic spatial reasoning tasks used for the encoder experiment</li>
+        </ul>
+      </div>
+      <div class="setup-card">
+        <div class="setup-icon"><i class="fas fa-chart-bar"></i></div>
+        <h4>Evaluation Datasets</h4>
+        <ul>
+          <li><strong>CIFAR-10 / CIFAR-100</strong> — cross-domain evaluation to measure forgetting (train on one, test on the other)</li>
+          <li><strong>CV-Bench</strong> — visual reasoning benchmark for measuring cross-modal generalization</li>
+          <li><strong>MNIST</strong> — additional held-out classification benchmark in the encoder experiment</li>
+        </ul>
+      </div>
+      <div class="setup-card">
+        <div class="setup-icon"><i class="fas fa-cog"></i></div>
+        <h4>Training Details</h4>
+        <ul>
+          <li>4 × H800 GPUs, cosine LR scheduler</li>
+          <li>SFT LRs: 1e-6, 3e-6, 1e-5 &nbsp;|&nbsp; GRPO LRs: 1e-6, 3e-6</li>
+          <li>GRPO reward: answer format + classification accuracy</li>
+          <li>Encoder retraining: attentive pooler + Adam (lr=1e-3) for up to 15 epochs</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
