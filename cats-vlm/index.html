@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>On-Policy Adaptation Mitigates Hyperparameter-Sensitive Forgetting in VLMs</title>
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --purple-dark: #5b21b6;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --text-light: #94a3b8;
+      --border: #e2e8f0;
+      --bg: #ffffff;
+      --bg-soft: #f8fafc;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    /* ── Nav ── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 3.25rem;
+    }
+    .nav-home { color: var(--purple); text-decoration: none; font-size: 0.875rem; font-weight: 600; }
+    .nav-home:hover { text-decoration: underline; }
+    .nav-title {
+      font-size: 0.8rem; color: var(--text-muted);
+      max-width: 600px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+
+    /* ── Layout ── */
+    main { padding-top: 3.25rem; }
+    .container { max-width: 880px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 3.5rem 0 0;
+      text-align: center;
+    }
+    .venue-badge {
+      display: inline-block;
+      background: var(--purple-light); color: var(--purple-dark);
+      font-size: 0.8rem; font-weight: 600;
+      padding: 0.3rem 1rem; border-radius: 99px;
+      margin-bottom: 1.25rem; letter-spacing: 0.02em;
+    }
+    .paper-title {
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      font-weight: 700; color: var(--text);
+      line-height: 1.3; margin-bottom: 1.5rem;
+    }
+    .authors {
+      font-size: 1rem; color: var(--text-muted);
+      margin-bottom: 0.4rem; line-height: 2;
+    }
+    .authors strong { color: var(--text); font-weight: 600; }
+    .authors a { color: var(--purple); text-decoration: none; }
+    .authors a:hover { text-decoration: underline; }
+    .equal-note { font-size: 0.82rem; color: var(--text-light); margin-bottom: 0.35rem; }
+    .affiliations { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1.75rem; }
+
+    /* ── Link buttons ── */
+    .link-row {
+      display: flex; flex-wrap: wrap; gap: 0.75rem;
+      justify-content: center; margin-bottom: 2.5rem;
+    }
+    .link-btn {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.55rem 1.3rem; border-radius: 8px;
+      font-size: 0.875rem; font-weight: 600;
+      text-decoration: none; transition: all 0.15s;
+      border: 1.5px solid var(--purple);
+    }
+    .link-btn-primary { background: var(--purple); color: #fff; }
+    .link-btn-primary:hover { background: var(--purple-dark); border-color: var(--purple-dark); }
+    .link-btn-outline { background: #fff; color: var(--purple); }
+    .link-btn-outline:hover { background: var(--purple-light); }
+
+    /* ── Teaser figure ── */
+    .teaser {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      padding: 2rem 0 2.5rem;
+      text-align: center;
+    }
+    .teaser img {
+      max-width: 560px; width: 90%;
+      border-radius: 10px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      border: 1px solid var(--border);
+    }
+    .fig-caption {
+      font-size: 0.82rem; color: var(--text-light);
+      margin-top: 0.75rem; line-height: 1.6;
+      text-align: left; max-width: 680px; margin-left: auto; margin-right: auto;
+    }
+    .fig-caption strong { color: var(--text-muted); }
+
+    /* ── Sections ── */
+    .section { padding: 2.75rem 0; border-bottom: 1px solid var(--border); }
+    .section:last-of-type { border-bottom: none; }
+    .section-label {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--purple);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-size: 1.4rem; font-weight: 700; color: var(--text);
+      margin-bottom: 1.1rem; line-height: 1.3;
+    }
+    p { color: var(--text-muted); margin-bottom: 0.85rem; font-size: 0.95rem; }
+    p:last-child { margin-bottom: 0; }
+
+    /* ── Abstract ── */
+    .abstract-box {
+      background: var(--bg-soft);
+      border-left: 3px solid var(--purple);
+      border-radius: 0 8px 8px 0;
+      padding: 1.25rem 1.5rem;
+    }
+    .abstract-box p { margin: 0; font-size: 0.95rem; line-height: 1.8; }
+
+    /* ── Contributions list ── */
+    .contributions { display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1rem; }
+    .contrib-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .contrib-num {
+      flex-shrink: 0; width: 1.75rem; height: 1.75rem;
+      background: var(--purple); color: #fff; border-radius: 50%;
+      font-size: 0.8rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .contrib-text { font-size: 0.95rem; color: var(--text-muted); padding-top: 0.15rem; }
+    .contrib-text strong { color: var(--text); }
+
+    /* ── Setup grid ── */
+    .setup-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem; margin-top: 1.1rem;
+    }
+    .setup-card {
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 1.1rem 1.25rem; background: var(--bg-soft);
+    }
+    .setup-icon {
+      font-size: 1rem; color: var(--purple); margin-bottom: 0.5rem;
+    }
+    .setup-card h4 {
+      font-size: 0.9rem; font-weight: 700; color: var(--text);
+      margin-bottom: 0.6rem;
+    }
+    .setup-card ul {
+      list-style: none; padding: 0;
+      font-size: 0.855rem; color: var(--text-muted);
+    }
+    .setup-card ul li {
+      padding: 0.2rem 0 0.2rem 1rem; position: relative;
+    }
+    .setup-card ul li::before {
+      content: '·'; position: absolute; left: 0;
+      color: var(--purple); font-weight: 700; font-size: 1rem;
+    }
+    @media (max-width: 640px) { .setup-grid { grid-template-columns: 1fr; } }
+
+    /* ── SFT vs GRPO cards ── */
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.25rem; }
+    .compare-card { border: 1.5px solid var(--border); border-radius: 10px; padding: 1.1rem 1.25rem; }
+    .compare-card.sft { border-color: #fca5a5; background: #fff5f5; }
+    .compare-card.grpo { border-color: #86efac; background: #f0fdf4; }
+    .compare-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .compare-card.sft h4 { color: #dc2626; }
+    .compare-card.grpo h4 { color: #16a34a; }
+    .compare-card ul { list-style: none; padding: 0; font-size: 0.875rem; color: var(--text-muted); }
+    .compare-card ul li { padding: 0.2rem 0 0.2rem 1.1rem; position: relative; }
+    .compare-card ul li::before { content: '·'; position: absolute; left: 0; font-weight: 700; font-size: 1rem; }
+    .compare-card.sft ul li::before { color: #dc2626; }
+    .compare-card.grpo ul li::before { color: #16a34a; }
+
+    /* ── Result numbers ── */
+    .result-highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.25rem 0; }
+    .highlight-card {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1rem 0.75rem; text-align: center;
+    }
+    .highlight-num { font-size: 1.75rem; font-weight: 700; color: var(--purple); line-height: 1; }
+    .highlight-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.35rem; line-height: 1.4; }
+
+    /* ── Figures ── */
+    .figure-block { margin: 1.5rem 0; }
+    .figure-block img { width: 100%; border-radius: 8px; border: 1px solid var(--border); }
+    .figure-block:last-child { margin-bottom: 0; }
+
+    /* ── Encoder finding callout ── */
+    .callout {
+      background: #faf5ff; border: 1.5px solid #c4b5fd;
+      border-radius: 10px; padding: 1.25rem 1.5rem; margin-top: 1.25rem;
+    }
+    .callout h4 { color: var(--purple); font-size: 0.95rem; margin-bottom: 0.75rem; }
+    .callout-list { list-style: none; padding: 0; }
+    .callout-list li {
+      font-size: 0.9rem; color: var(--text-muted);
+      padding: 0.3rem 0 0.3rem 1.4rem; position: relative;
+    }
+    .callout-list li .mark { position: absolute; left: 0; font-size: 0.9rem; }
+    .callout-list li .mark.bad { color: #dc2626; }
+    .callout-list li .mark.good { color: #16a34a; }
+    .callout p { font-size: 0.85rem; color: var(--text-light); margin-top: 0.75rem; }
+
+    /* ── BibTeX ── */
+    .bibtex-box {
+      background: #1e293b; color: #e2e8f0;
+      border-radius: 10px; padding: 1.25rem 1.5rem;
+      font-family: 'Courier New', monospace; font-size: 0.82rem;
+      line-height: 1.6; overflow-x: auto; position: relative;
+    }
+    .copy-btn {
+      position: absolute; top: 0.75rem; right: 0.75rem;
+      background: rgba(255,255,255,0.1); color: #e2e8f0;
+      border: none; border-radius: 5px;
+      padding: 0.3rem 0.65rem; font-size: 0.75rem;
+      cursor: pointer; transition: background 0.15s;
+    }
+    .copy-btn:hover { background: rgba(255,255,255,0.2); }
+
+    /* ── Footer ── */
+    .footer {
+      padding: 2rem 0; text-align: center;
+      font-size: 0.8rem; color: var(--text-light);
+      border-top: 1px solid var(--border);
+    }
+    .footer a { color: var(--purple); text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      .compare-grid { grid-template-columns: 1fr; }
+      .result-highlights { grid-template-columns: 1fr 1fr; }
+      .nav-title { display: none; }
+      .hero { padding: 2.5rem 0 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="nav">
+  <a href="../index.html" class="nav-home">← Doyoon Kim</a>
+  <span class="nav-title">On-Policy Adaptation Mitigates Forgetting in VLMs</span>
+</nav>
+
+<main>
+
+<!-- ── Hero ── -->
+<div class="hero">
+  <div class="container">
+    <div class="venue-badge">ICML 2026 &middot; Workshop on Continual Adaptation at Scale (CATS)</div>
+    <h1 class="paper-title">
+      On-Policy Adaptation Mitigates<br>Hyperparameter-Sensitive Forgetting<br>in Vision-Language Models
+    </h1>
+    <p class="authors">
+      <strong>Doyoon Kim</strong><sup>*,1</sup>&ensp;
+      <strong>Ziyang Wu</strong><sup>*,2</sup>&ensp;
+      <a href="https://jingfengyang.github.io" target="_blank">Jingfeng Yang</a><sup>2</sup>&ensp;
+      <a href="https://people.eecs.berkeley.edu/~yima/" target="_blank">Yi Ma</a><sup>2,3&dagger;</sup>
+    </p>
+    <p class="equal-note">* Equal contribution &nbsp;&nbsp; &dagger; Corresponding author</p>
+    <p class="affiliations">
+      <sup>1</sup>POSTECH &ensp;
+      <sup>2</sup>UC Berkeley &ensp;
+      <sup>3</sup>The University of Hong Kong
+    </p>
+    <div class="link-row">
+      <a class="link-btn link-btn-primary" href="https://openreview.net/forum?id=hSugVMRCLK" target="_blank">
+        <i class="fas fa-file-alt"></i> Paper
+      </a>
+      <a class="link-btn link-btn-outline" href="https://openreview.net/pdf?id=hSugVMRCLK" target="_blank">
+        <i class="fas fa-file-pdf"></i> PDF
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ── Teaser ── -->
+<div class="teaser">
+  <div class="container">
+    <img src="fig_onpolicy.png" alt="On-policy vs off-policy update in parameter space">
+    <p class="fig-caption">
+      <strong>On-policy vs. off-policy updates in parameter space.</strong>
+      Starting from the current model, off-policy updates (SFT, red) push toward fixed training targets—potentially
+      leaving the high-accuracy region of Task A and causing forgetting. On-policy updates (GRPO, green) stay anchored
+      near the current policy distribution, better preserving prior capabilities while improving the new task.
+    </p>
+  </div>
+</div>
+
+<!-- ── Abstract ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">Abstract</div>
+    <div class="abstract-box">
+      <p>
+        Repeated fine-tuning of Vision-Language Models (VLMs) risks catastrophic forgetting of prior capabilities.
+        Recent studies suggest on-policy RL methods such as GRPO mitigate this risk better than Supervised Fine-Tuning (SFT),
+        but a systematic characterization in VLMs is lacking. We compare SFT and GRPO by fine-tuning Qwen2.5-VL-Instruct
+        on CIFAR-10 and CIFAR-100, varying learning rates and training durations to characterize the key drivers of forgetting.
+        GRPO consistently exhibits minimal forgetting, while SFT forgetting is highly sensitive to hyperparameters: high learning
+        rates improve in-domain accuracy but induce catastrophic cross-domain forgetting. To probe whether forgetting reflects
+        encoder-level representational damage, we fine-tune Qwen2-VL on a spatial reasoning task and isolate the vision encoders
+        for retraining. The SFT encoder underperforms the pre-trained encoder even after retraining—suggesting encoder changes
+        not fully recovered under our protocol—while the GRPO encoder retains comparable performance.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Key Contributions ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">Contributions</div>
+    <h2 class="section-title">What We Find</h2>
+    <div class="contributions">
+      <div class="contrib-item">
+        <div class="contrib-num">1</div>
+        <div class="contrib-text">
+          <strong>SFT forgetting is highly hyperparameter-sensitive.</strong>
+          High learning rates and long training induce catastrophic cross-domain degradation in VLMs,
+          while conservative settings largely preserve prior capabilities.
+        </div>
+      </div>
+      <div class="contrib-item">
+        <div class="contrib-num">2</div>
+        <div class="contrib-text">
+          <strong>GRPO consistently preserves prior visual capabilities</strong> across both classification
+          and spatial reasoning adaptation—remaining stable where SFT can fail, even without an explicit KL penalty.
+        </div>
+      </div>
+      <div class="contrib-item">
+        <div class="contrib-num">3</div>
+        <div class="contrib-text">
+          <strong>SFT induces encoder-level representational damage.</strong>
+          Through vision encoder isolation and retraining, we show SFT alters the encoder in ways
+          not fully recovered by downstream retraining, while GRPO retains comparable encoder capacity.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Background ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">Background</div>
+    <h2 class="section-title">Why On-Policy Updates Forget Less</h2>
+    <p>
+      The key difference lies in how each method generates learning signals.
+      <strong>SFT is off-policy</strong>: it minimizes the negative log-likelihood of a fixed target dataset,
+      contributing equal gradient from every training example regardless of the model's current state.
+      This off-policy mismatch can induce large distributional shifts—especially at high learning rates—contributing
+      to catastrophic forgetting.
+    </p>
+    <p>
+      <strong>GRPO is on-policy</strong>: it optimizes expected reward over samples drawn from the current policy.
+      When the advantage A(y) ≈ 0 for outputs the model already handles well (including prior tasks), gradient
+      updates are naturally suppressed, bounding representational drift more tightly. A KL penalty against the
+      reference policy further anchors updates near the pre-trained distribution.
+    </p>
+    <div class="compare-grid">
+      <div class="compare-card sft">
+        <h4>SFT &nbsp;(Off-Policy)</h4>
+        <ul>
+          <li>Fixed targets regardless of model state</li>
+          <li>Equal gradient contribution from all examples</li>
+          <li>Large distributional shift at high LRs</li>
+          <li>Highly hyperparameter-sensitive forgetting</li>
+        </ul>
+      </div>
+      <div class="compare-card grpo">
+        <h4>GRPO &nbsp;(On-Policy)</h4>
+        <ul>
+          <li>Samples from the current policy each step</li>
+          <li>Gradients shrink on already-mastered outputs</li>
+          <li>Clipping + KL penalty bound policy drift</li>
+          <li>Consistent forgetting resistance across settings</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Setup ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">Experimental Setup</div>
+    <h2 class="section-title">Models &amp; Datasets</h2>
+
+    <div class="setup-grid">
+      <div class="setup-card">
+        <div class="setup-icon"><i class="fas fa-robot"></i></div>
+        <h4>Models</h4>
+        <ul>
+          <li><strong>Qwen2.5-VL-Instruct</strong> — used for the main forgetting experiments (CIFAR classification)</li>
+          <li><strong>Qwen2-VL</strong> — used for the encoder analysis experiment (SAT spatial reasoning)</li>
+        </ul>
+      </div>
+      <div class="setup-card">
+        <div class="setup-icon"><i class="fas fa-database"></i></div>
+        <h4>Fine-tuning Datasets</h4>
+        <ul>
+          <li><strong>CIFAR-10</strong> — 10-class image classification; used as the new task to fine-tune on</li>
+          <li><strong>CIFAR-100</strong> — 100-class image classification; used as the new task to fine-tune on</li>
+          <li><strong>SAT</strong> — Spatial Aptitude Training; static &amp; dynamic spatial reasoning tasks used for the encoder experiment</li>
+        </ul>
+      </div>
+      <div class="setup-card">
+        <div class="setup-icon"><i class="fas fa-chart-bar"></i></div>
+        <h4>Evaluation Datasets</h4>
+        <ul>
+          <li><strong>CIFAR-10 / CIFAR-100</strong> — cross-domain evaluation to measure forgetting (train on one, test on the other)</li>
+          <li><strong>CV-Bench</strong> — visual reasoning benchmark for measuring cross-modal generalization</li>
+          <li><strong>MNIST</strong> — additional held-out classification benchmark in the encoder experiment</li>
+        </ul>
+      </div>
+      <div class="setup-card">
+        <div class="setup-icon"><i class="fas fa-cog"></i></div>
+        <h4>Training Details</h4>
+        <ul>
+          <li>4 × H800 GPUs, cosine LR scheduler</li>
+          <li>SFT LRs: 1e-6, 3e-6, 1e-5 &nbsp;|&nbsp; GRPO LRs: 1e-6, 3e-6</li>
+          <li>GRPO reward: answer format + classification accuracy</li>
+          <li>Encoder retraining: attentive pooler + Adam (lr=1e-3) for up to 15 epochs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Results: SFT vs GRPO ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">Experiment 1</div>
+    <h2 class="section-title">SFT vs. GRPO: Forgetting Comparison</h2>
+    <p>
+      We fine-tune Qwen2.5-VL-Instruct on CIFAR-10 and CIFAR-100 using both SFT and GRPO for up to 5 epochs,
+      each at the learning rate yielding the highest in-domain accuracy.
+      GRPO consistently maintains prior classification accuracy across both domains, while SFT degrades rapidly.
+    </p>
+
+    <div class="result-highlights">
+      <div class="highlight-card">
+        <div class="highlight-num">0.0%</div>
+        <div class="highlight-label">Cross-domain accuracy after SFT at lr=1e-5 (vs. 85.3% baseline)</div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-num">88.7%</div>
+        <div class="highlight-label">Cross-domain accuracy after GRPO at lr=1e-6 (preserved + improved)</div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-num">74.9%</div>
+        <div class="highlight-label">Best cross-domain accuracy achievable with SFT (at conservative lr=1e-6)</div>
+      </div>
+    </div>
+
+    <div class="figure-block">
+      <img src="short_sft_grpo.png" alt="SFT vs GRPO short training (1 epoch)">
+      <p class="fig-caption">
+        <strong>Short training (1 epoch).</strong>
+        Four evaluation settings: train on CIFAR-10 or CIFAR-100, test on each domain.
+        SFT (blue) and GRPO (orange) are compared alongside GRPO without KL penalty (green).
+        GRPO consistently maintains cross-domain accuracy while SFT shows significant forgetting.
+      </p>
+    </div>
+    <div class="figure-block">
+      <img src="long_sft_grpo.png" alt="SFT vs GRPO over 5 epochs">
+      <p class="fig-caption">
+        <strong>Long training (5 epochs) on CIFAR-10.</strong>
+        In-domain accuracy (left) and cross-domain CIFAR-100 accuracy (right).
+        SFT (blue) shows severe cross-domain forgetting that partially recovers but remains degraded;
+        GRPO (orange) remains consistently stable throughout all epochs.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Results: Learning Rate ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">Experiment 2</div>
+    <h2 class="section-title">Learning Rate Controls SFT Forgetting</h2>
+    <p>
+      We sweep SFT learning rates from 1e-6 to 1e-5 on CIFAR-100 training.
+      Larger learning rates achieve higher in-domain accuracy but dramatically increase catastrophic forgetting
+      on cross-domain tasks—in the most extreme case, dropping CIFAR-10 accuracy from 85.3% to 0.0%.
+      This hyperparameter sensitivity is a fundamental property of off-policy SFT: larger learning rates
+      amplify the distributional shift from the pre-trained model.
+    </p>
+
+    <div class="figure-block">
+      <img src="sft_learning_rate.png" alt="SFT learning rate sensitivity">
+      <p class="fig-caption">
+        <strong>SFT learning rate sensitivity (CIFAR-100 training, 1 epoch).</strong>
+        Left: CIFAR-10 cross-domain accuracy vs. training steps. Right: accuracy trade-off curve between
+        in-domain (CIFAR-100) and cross-domain (CIFAR-10) performance. Higher learning rates shift the
+        Pareto frontier catastrophically toward zero cross-domain retention.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Results: Encoder ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">Experiment 3</div>
+    <h2 class="section-title">Encoder-Level Representational Damage</h2>
+    <p>
+      To probe <em>where</em> forgetting occurs, we fine-tune Qwen2-VL on the
+      <a href="https://arxiv.org/abs/2406.13537" target="_blank">SAT (Spatial Aptitude Training)</a> dataset—a
+      diverse benchmark for egocentric and allocentric spatial reasoning. Under task-optimal hyperparameters,
+      SFT causes CIFAR-10 classification accuracy to collapse from 75.5% to 35.9%, and CIFAR-100 from 37.9%
+      to just 5.3%. GRPO preserves both while improving CVBench from 52.0% to 58.8%.
+    </p>
+    <p>
+      We then isolate the vision encoders from pre-trained, SFT-trained, and GRPO-trained models and retrain
+      each with an attentive pooler classifier on classification tasks—discarding all language model weights.
+      If SFT merely interferes with the language model's interpretation, the isolated SFT encoder should recover
+      fully after retraining. It does not.
+    </p>
+
+    <div class="figure-block">
+      <img src="fig_encoder.png" alt="Vision encoder recovery analysis">
+      <p class="fig-caption">
+        <strong>Vision encoder recovery analysis.</strong>
+        <strong>Left:</strong> After SAT fine-tuning, SFT substantially degrades cross-domain classification
+        while GRPO largely maintains performance.
+        <strong>Right:</strong> After retraining isolated encoders on classification, the SFT encoder
+        underperforms even the original pre-trained encoder—encoder changes are not fully recovered.
+        The GRPO encoder retains performance comparable to the pre-trained baseline.
+      </p>
+    </div>
+
+    <div class="callout">
+      <h4>Key finding: Encoder-level evidence</h4>
+      <ul class="callout-list">
+        <li>
+          <span class="mark bad">✗</span>
+          <strong>SFT encoder</strong> underperforms even the original pre-trained encoder after retraining—
+          forgetting reflects genuine representational damage, not just language model interference.
+        </li>
+        <li>
+          <span class="mark good">✓</span>
+          <strong>GRPO encoder</strong> achieves performance comparable to the pre-trained encoder after retraining—
+          on-policy updates preserve visual representations.
+        </li>
+      </ul>
+      <p>
+        This suggests that for VLMs, on-policy fine-tuning is preferable for continual adaptation not only
+        because it avoids forgetting at the system level, but because it preserves the integrity of foundational
+        visual representations within the encoder.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── BibTeX ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">Citation</div>
+    <h2 class="section-title">BibTeX</h2>
+    <div class="bibtex-box">
+      <button class="copy-btn" onclick="copyBibtex(this)">Copy</button>
+      <pre id="bibtex-text">@inproceedings{kim2026onpolicy,
+  title     = {On-Policy Adaptation Mitigates Hyperparameter-Sensitive
+               Forgetting in Vision-Language Models},
+  author    = {Doyoon Kim and Ziyang Wu and Jingfeng Yang and Yi Ma},
+  booktitle = {ICML 2026 Workshop on Continual Adaptation at Scale:
+               Towards Sustainable AI (CATS)},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=hSugVMRCLK}
+}</pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>
+      Website by <a href="../index.html">Doyoon Kim</a>.
+      Template inspired by <a href="https://nerfies.github.io" target="_blank">Nerfies</a>.
+    </p>
+  </div>
+</footer>
+
+<script>
+  function copyBibtex(btn) {
+    const text = document.getElementById('bibtex-text').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy', 2000);
+    });
+  }
+</script>
+
+</body>
+</html>

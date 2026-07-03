@@ -6,7 +6,8 @@ const sitePublications = [
         authors: "<strong>Doyoon Kim</strong>*, Ziyang Wu*, Jingfeng Yang, Yi Ma",
         note: "* Equal contribution",
         links: [
-            { type: "Paper", url: "https://openreview.net/forum?id=hSugVMRCLK" }
+            { type: "Paper", url: "https://openreview.net/forum?id=hSugVMRCLK" },
+            { type: "Project Page", url: "cats-vlm/" }
         ],
         type: "published"
     },
