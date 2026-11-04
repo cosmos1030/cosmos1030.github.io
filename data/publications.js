@@ -1,6 +1,16 @@
 const sitePublications = [
 
     {
+        status: "CoRL 2026 Workshop (CSIR)",
+        title: "ANCHOR: KL-Anchored Adaptation for Stable Offline-to-Online RL",
+        authors: "Geonwoo Cho, Jaegyun Im, <strong>Doyoon Kim</strong>, Lexin Li",
+        links: [
+            { type: "Paper", url: "https://arxiv.org/abs/2611.02177" },
+            { type: "OpenReview", url: "https://openreview.net/forum?id=oiv0mYQcPy" }
+        ],
+        type: "published"
+    },
+    {
         status: "ICML 2026 Workshop (CATS)",
         title: "On-Policy Adaptation Mitigates Hyperparameter-Sensitive Forgetting in Vision-Language Models",
         authors: "<strong>Doyoon Kim</strong>*, Ziyang Wu*, Jingfeng Yang, Yi Ma",
@@ -44,13 +54,6 @@ const sitePublications = [
         status: "In Preparation",
         title: "Mamba-VLA: Layerwise Distillation for Mamba-based Vision-Language-Action Models",
         authors: "Seongho Park, Taewon Kim, Junhyeong Lee, <strong>Doyoon Kim</strong>, Kyubin Lee",
-        links: [],
-        type: "in-prep"
-    },
-    {
-        status: "Under Review (NeurIPS 2026)",
-        title: "ANCHOR: KL-Anchored Adaptation for Stable Offline-to-Online RL",
-        authors: "Geonwoo Cho, Jaegyun Im, <strong>Doyoon Kim</strong>, Lexin Li",
         links: [],
         type: "in-prep"
     },

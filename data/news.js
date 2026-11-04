@@ -1,5 +1,9 @@
 const siteNews = [
     {
+        date: "Nov. 2026",
+        content: '📝 Co-authored paper accepted to <strong>CoRL 2026 Workshop (CSIR)</strong>: <em><a href="https://arxiv.org/abs/2611.02177">ANCHOR: KL-Anchored Adaptation for Stable Offline-to-Online RL</a></em>.'
+    },
+    {
         date: "Jun. 2026",
         content: '🎉 First-authored paper accepted to <strong>ICML 2026 Workshop (CATS)</strong>: <em><a href="https://openreview.net/forum?id=hSugVMRCLK">On-Policy Adaptation Mitigates Hyperparameter-Sensitive Forgetting in Vision-Language Models</a></em>.'
     },
