@@ -1,5 +1,9 @@
 const siteNews = [
     {
+        date: "Dec. 2026",
+        content: '🎉 First-authored paper accepted to <strong>ICLR 2027</strong>: <em><a href="https://openreview.net/forum?id=9Ix4QDYm6c">Trust-Region On-Policy Sparse Optimization for Pruning Reasoning Language Models</a></em>.'
+    },
+    {
         date: "Nov. 2026",
         content: '📝 Co-authored paper accepted to <strong>CoRL 2026 Workshop (CSIR)</strong>: <em><a href="https://arxiv.org/abs/2611.02177">ANCHOR: KL-Anchored Adaptation for Stable Offline-to-Online RL</a></em>.'
     },
@@ -13,7 +17,7 @@ const siteNews = [
     },
     {
         date: "Jul. 2025",
-        content: '📝 Co-authored paper accepted to <strong>RLC Workshop 2025</strong>: <em><a href="https://arxiv.org/pdf/2507.02910">Causal-Paced Deep Reinforcement Learning</a></em>.'
+        content: '📝 Co-authored paper accepted to <strong>RLC 2025 Workshop (CausalRL)</strong>: <em><a href="https://arxiv.org/pdf/2507.02910">Causal-Paced Deep Reinforcement Learning</a></em>.'
     },
     {
         date: "May. 2025",

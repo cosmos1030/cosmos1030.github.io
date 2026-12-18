@@ -1,6 +1,15 @@
 const sitePublications = [
 
     {
+        status: "ICLR 2027",
+        title: "Trust-Region On-Policy Sparse Optimization for Pruning Reasoning Language Models",
+        authors: "<strong>Doyoon Kim</strong>, Donghyun Oh, Minjae Oh, Yohan Jo, Namhoon Lee",
+        links: [
+            { type: "Paper", url: "https://openreview.net/forum?id=9Ix4QDYm6c" }
+        ],
+        type: "published"
+    },
+    {
         status: "CoRL 2026 Workshop (CSIR)",
         title: "ANCHOR: KL-Anchored Adaptation for Stable Offline-to-Online RL",
         authors: "Geonwoo Cho, Jaegyun Im, <strong>Doyoon Kim</strong>, Lexin Li",
@@ -22,7 +31,7 @@ const sitePublications = [
         type: "published"
     },
     {
-        status: "RLC Workshop 2025",
+        status: "RLC 2025 Workshop (CausalRL)",
         title: "Causal-Paced Deep Reinforcement Learning",
         authors: "Geonwoo Cho, Jaegyun Im, <strong>Doyoon Kim</strong>, Sundong Kim",
         links: [
