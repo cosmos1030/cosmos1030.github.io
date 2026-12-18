@@ -5,7 +5,7 @@ const siteNews = [
     },
     {
         date: "Nov. 2026",
-        content: '📜 Korean patent registered based on our RLC 2025 Workshop paper <em><a href="https://arxiv.org/pdf/2507.02910">Causal-Paced Deep Reinforcement Learning</a></em>: <em>Task-Prioritized Reinforcement Learning Method and System Based on Structural Differences</em>.'
+        content: '📜 Co-invented Korean patent registered (<a href="https://patents.google.com/patent/KR103052745B1/en">KR 10-3052745</a>), based on our RLC 2025 Workshop paper <em><a href="https://arxiv.org/pdf/2507.02910">Causal-Paced Deep Reinforcement Learning</a></em>: <em>Method and System for Task Prioritization Reinforcement Learning Based on Structural Differences</em>.'
     },
     {
         date: "Nov. 2026",

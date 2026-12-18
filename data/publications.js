@@ -43,10 +43,11 @@ const sitePublications = [
         status: "RLC 2025 Workshop (CausalRL), Oral",
         title: "Causal-Paced Deep Reinforcement Learning",
         authors: "Geonwoo Cho, Jaegyun Im, <strong>Doyoon Kim</strong>, Sundong Kim",
-        note: "· Korean patent registered (2026)",
+        note: "· Korean Patent KR 10-3052745 (2026)",
         links: [
             { type: "Paper", url: "https://arxiv.org/pdf/2507.02910" },
-            { type: "Code", url: "https://github.com/Cho-Geonwoo/CP-DRL" }
+            { type: "Code", url: "https://github.com/Cho-Geonwoo/CP-DRL" },
+            { type: "Patent", url: "https://patents.google.com/patent/KR103052745B1/en" }
         ],
         type: "published"
     },
