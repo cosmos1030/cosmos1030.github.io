@@ -21,7 +21,7 @@ const siteNews = [
     },
     {
         date: "Feb. 2026",
-        content: '🎓 Started M.S. in Artificial Intelligence at <strong>POSTECH</strong>. Joined the <a href="https://opt.postech.ac.kr/">Lee Optimization Group</a> advised by <a href="https://namhoonlee.github.io/">Prof. Namhoon Lee</a>.'
+        content: '🎓 Started M.S. in Artificial Intelligence at <strong>POSTECH</strong> in the <a href="https://opt.postech.ac.kr/">Lee Optimization Group</a> advised by <a href="https://namhoonlee.github.io/">Prof. Namhoon Lee</a>, after joining the group as a research intern in Jan. 2026.'
     },
     {
         date: "Jul. 2025",
@@ -29,10 +29,6 @@ const siteNews = [
     },
     {
         date: "May. 2025",
-        content: '📄 Co-authored paper accepted to <strong>IEEE Access 2025</strong>: <em><a href="https://ieeexplore.ieee.org/document/11086606/">Transfer Learning for Photovoltaic Power Forecasting with a Large Dataset and Model</a></em>.'
-    },
-    {
-        date: "Apr. 2025",
-        content: '🤝 Co-authored paper accepted to <strong>IEEE Lanman</strong>: <em>Framework for Vendor Independent SOHO Cloud Management System for Integrating AI Services</em>.'
+        content: '📄 Co-authored paper accepted to <strong>IEEE Access 2025</strong>: <em><a href="https://ieeexplore.ieee.org/document/11086606/">Transfer Learning for Photovoltaic Power Forecasting Across Regions Using Large-Scale Datasets</a></em>.'
     }
 ];

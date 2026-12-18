@@ -1,0 +1,290 @@
+%-------------------------
+% Resume in Latex
+% Author : Matty
+% Based on: https://github.com/jakegut/resume (which was itself based on https://github.com/sb2nov/resume)
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fontawesome5}
+
+\input{glyphtounicode}
+
+% -------------------- FONT OPTIONS --------------------
+% sans-serif
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% serif
+% \usepackage{charter}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-1in} % Default was -.5in
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-5pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Subsection formatting
+\titleformat{\subsection}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{\hspace{-.15in}}{0em}{}[\color{black}\vspace{-8pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+% -------------------- CUSTOM COMMANDS --------------------
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\setlength{\footskip}{4.08003pt}
+
+% -------------------- START OF DOCUMENT --------------------
+\begin{document}
+
+% -------------------- HEADING--------------------
+\begin{flushright}
+  % \vspace{-4pt}
+  \color{gray}
+  \item
+\end{flushright}
+
+\vspace{-5pt}
+
+\begin{center}
+    \textbf{\Huge \scshape Doyoon Kim} \\ \vspace{8pt}
+    \small 
+    \faIcon{linkedin}
+    \href{https://www.linkedin.com/in/doyoon-kim-4b2b1a283/}
+    {\underline{linkedin.com/Doyoon-Kim}} $  $
+    \faIcon{github}
+    \href{https://github.com/cosmos1030}{\underline{github.com/cosmos1030}} $  $
+    \faIcon{globe}
+    \href{https://cosmos1030.github.io/}{\underline{cosmos1030.github.io}} $  $
+    \faIcon{envelope}
+    \href{mailto:doyoon.kim@postech.ac.kr}
+    {\underline{doyoon.kim@postech.ac.kr}}
+\end{center}
+
+% -------------------- EDUCATION --------------------
+\section{Education}
+    \resumeSubHeadingListStart
+        \resumeSubheading
+        {Pohang University of Science and Technology \footnotesize{}}{Feb. 2026 -- Present}
+        {M.S. in Graduate School of Artificial Intelligence}{}
+        
+        \resumeSubheading
+        {Gwangju Institute of Science and Technology \footnotesize{}}{Feb. 2020 -- Feb. 2026}
+        {B.S. in Electrical Engineering and Computer Science, Minor in Math}{Total: 3.97/4.5, EECS: 4.18, Math: 4.14}
+
+        \resumeSubheading
+        {University of California, Berkeley \footnotesize{}}{Jun. 2024 -- Aug. 2024, Jan. 2025 -- May. 2025}
+        {Visiting Student (2024 Summer, 2025 Spring)}{Total: 3.92/4.0}
+
+  \resumeSubHeadingListEnd
+
+% -------------------- RESEARCH EXPERIENCE --------------------
+\section{Research Experience}
+
+\resumeSubHeadingListStart
+
+    \resumeProjectHeading
+    {\normalsize\textbf{POSTECH. \href{https://opt.postech.ac.kr/}{Lee Optimization Group}} $|$ \footnotesize\emph{Advised by \href{https://namhoonlee.github.io/}{Prof. Namhoon Lee}}}{Jan. 2026 -- Present}\vspace{-0em}
+    \resumeItemListStart
+        \resumeItem{Researching optimization and efficiency of large-scale neural networks, with a focus on model compression and sparse computation.}
+    \vspace{-0em}
+    \resumeItemListEnd
+
+    \resumeProjectHeading
+    {\normalsize\textbf{GIST. Data Science Lab} $|$ \footnotesize\emph{Advised by \href{https://sundong.kim/}{Prof. Sundong Kim}}}{Jun. 2025 -- Oct. 2025}\vspace{-0em}
+    \resumeItemListStart
+         \resumeItem{Studied causal reasoning and stable policy adaptation in reinforcement learning, including curriculum design, credit assignment, and offline-to-online RL.}
+    \vspace{-0em}
+    \resumeItemListEnd
+
+    \resumeProjectHeading
+    {\normalsize\textbf{UC Berkeley. Risk Seminar} $|$ \footnotesize\emph{Co-advised by \href{https://cdar.berkeley.edu/people/lisa-goldberg}{Prof. Lisa Goldberg} and Prof. Alex Shkolnik}}{Mar. 2025 -- Aug. 2025}\vspace{-0em}
+    \resumeItemListStart
+         \resumeItem{Studied low-rank behavior of neural-network weight matrices through random matrix theory and spectral analysis.}
+    \resumeItemListEnd
+
+    \resumeProjectHeading
+    {\normalsize\textbf{GIST. AI Lab} $|$ \footnotesize\emph{Advised by \href{https://scholar.google.co.kr/citations?user=QVihy5MAAAAJ\&hl=ko\&oi=sra}{Prof. Kyoobin Lee}}}{Aug. 2024 -- Dec. 2024}\vspace{-0em}
+    \resumeItemListStart
+         \resumeItem{Worked on CLIP-based image retrieval and efficient vision-language models for LG Electronics' Smart Home AI Agent project.}\vspace{-0em}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+% -------------------- TEACHING EXPERIENCE --------------------
+\section{Teaching Experience}
+\resumeSubHeadingListStart
+
+    \resumeProjectHeading
+        {\normalsize\textbf{Principles of Deep Learning Teaching Assistant} $|$ \footnotesize\emph{POSTECH}\vspace{8pt}}{Sep. 2026 -- Present}\vspace{-0.5em}
+    \resumeItemListStart
+        \resumeItem{Facilitate weekly discussion sessions and support course evaluation and student learning activities.}
+    \resumeItemListEnd
+
+    \resumeProjectHeading
+        {\normalsize\textbf{Teaching Assistant, POSCO AI$\cdot$BigData Academy} $|$ \footnotesize\emph{32nd \& 33rd Cohorts}\vspace{8pt}}{Apr. 2026, Jun. 2026}\vspace{-0.5em}
+    \resumeItemListStart
+        \resumeItem{Machine Learning and Deep Learning.}
+    \resumeItemListEnd
+
+    \resumeProjectHeading
+        {\normalsize\textbf{Calculus Teaching Assistant} $|$ \footnotesize\emph{Under Prof. Jae-gil Kim, Class Size: 20}\vspace{8pt}}{Sep. 2024 -- Dec. 2024}\vspace{-0.5em}
+    \resumeItemListStart
+        \resumeItem{Provided grading and feedback on Calculus assignments.}
+        \resumeItem{Held weekly discussion sessions to assist students in solving related problems.}
+    \resumeItemListEnd
+
+    \resumeProjectHeading
+        {\normalsize\textbf{Linear Algebra Teaching Assistant} $|$ \footnotesize\emph{Under Prof. Chi-ok Hwang, Class Size: 30}\vspace{8pt}}{Mar. 2024 -- Jun. 2024}\vspace{-0.5em}
+    \resumeItemListStart
+        \resumeItem{Provided grading and feedback on Linear Algebra assignments.}
+        \resumeItem{Conducted office hours to address student questions and facilitated understanding of course material.}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd 
+
+% -------------------- PUBLICATIONS --------------------
+\section{Publications}
+\begin{itemize}[leftmargin=0.15in, label={}, itemsep=2pt, topsep=0pt, parsep=0pt, partopsep=0pt]
+
+\item\small{\textbf{[ICLR 2027]} \textbf{Doyoon Kim}, Donghyun Oh, Minjae Oh, Yohan Jo, Namhoon Lee. \textbf{Trust-Region On-Policy Sparse Optimization for Pruning Reasoning Language Models.} \href{https://openreview.net/forum?id=9Ix4QDYm6c}{[Paper]}}
+
+\item\small{\textbf{[CoRL 2026 Workshop CSIR]} Geonwoo Cho, Jaegyun Im, \textbf{Doyoon Kim}, Lexin Li. \textbf{ANCHOR: KL-Anchored Adaptation for Stable Offline-to-Online RL.} \href{https://arxiv.org/abs/2611.02177}{[Paper]} \href{https://openreview.net/forum?id=oiv0mYQcPy}{[OpenReview]}}
+
+\item\small{\textbf{[NeurIPS 2026 Workshop OPT]} \textbf{Doyoon Kim}, Namhoon Lee. \textbf{Closure Masks for Hardware-Compatible 2:4 Sparse Muon.} \href{https://openreview.net/forum?id=2UXrES8YZk}{[Paper]}}
+
+\item\small{\textbf{[ICML 2026 Workshop CATS]} \textbf{Doyoon Kim}\textsuperscript{*}, Ziyang Wu\textsuperscript{*}, Jingfeng Yang, Yi Ma. \textbf{On-Policy Adaptation Mitigates Hyperparameter-Sensitive Forgetting in Vision-Language Models.} \textsuperscript{*}Equal contribution. \href{https://openreview.net/forum?id=hSugVMRCLK}{[Paper]} \href{https://cosmos1030.github.io/cats-vlm/}{[Project]}}
+
+\item\small{\textbf{[RLC 2025 Workshop CausalRL, Oral]} Geonwoo Cho, Jaegyun Im, \textbf{Doyoon Kim}, Sundong Kim. \textbf{Causal-Paced Deep Reinforcement Learning.} \href{https://arxiv.org/pdf/2507.02910}{[Paper]} \href{https://github.com/Cho-Geonwoo/CP-DRL}{[Code]}}
+
+\item\small{\textbf{[IEEE Access 2025]} Seongho Bak, Sowon Choi, Donguk Yang, \textbf{Doyoon Kim}, Heeseon Rho, Kyoobin Lee. \textbf{Transfer Learning for Photovoltaic Power Forecasting Across Regions Using Large-Scale Datasets.} \href{https://ieeexplore.ieee.org/document/11086606}{[Paper]} \href{https://github.com/gist-ailab/transfer-learning-PV-forecasting}{[Code]}}
+
+\end{itemize}
+
+\section{Patent}
+\resumeSubHeadingListStart
+    \resumeItem{G. Cho, S. Kim, J. Im, \textbf{D. Kim}. Method and system for task prioritization reinforcement learning based on structural differences. Korean Patent \href{https://patents.google.com/patent/KR103052745B1/en}{KR 10-3052745}, registered Nov. 2026.}
+\resumeSubHeadingListEnd
+\vspace{-15pt}
+
+% -------------------- WORK EXPERIENCE --------------------
+\section{Work Experience}
+\resumeSubHeadingListStart
+
+    \resumeProjectHeading
+        {\normalsize\textbf{Freelance Developer} $|$ \footnotesize\emph{Chatbot Website MVP Development}\vspace{8pt}}{Aug. 2023 -- Sep. 2023}\vspace{-0.5em}
+    \resumeItemListStart
+        \resumeItem{\href{https://github.com/cosmos1030/bookchat}{Developed an MVP chatbot that simulates interactions with a book author for a client using Django Framework.}}
+        \resumeItem{Integrated AI related APIs like Langchain, ChromaDB, and ChatGPT.}
+    \resumeItemListEnd
+
+    \resumeProjectHeading
+        {\normalsize\textbf{Air Traffic Controller} $|$ \footnotesize\emph{Korea Air Force, MCRC}\vspace{8pt}}{Oct. 2021 -- July 2023}\vspace{-0.5em}
+    \resumeItemListStart
+        \resumeItem{Handled U.S.-Korea air traffic control communication in KADIZ as part of the English specialty team and automated aircraft scheduling with Excel VBA to improve operational efficiency.}
+    \resumeItemListEnd
+
+    \resumeProjectHeading
+        {\normalsize\textbf{College Journalist} $|$ \footnotesize\emph{GIST College, Korea}\vspace{8pt}}{Sep. 2020 -- Jun. 2021}\vspace{-0.5em}
+    \resumeItemListStart
+        \resumeItem{Wrote articles about \href{https://gistnews.co.kr/?p=5260}{Genome algorithm}, \href{https://gistnews.co.kr/?p=5170}{GIST CPI (Corruption Perceptions Index)}, \href{https://gistnews.co.kr/?p=5083}{SOS Lab (college-based LIDAR company)}, \href{https://gistnews.co.kr/?p=5202}{Perovskite (solar cell material)}, and a \href{https://gistnews.co.kr/?p=5145}{cashier-free store}.}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd 
+
+% -------------------- AWARDS --------------------
+\section{Awards and Honors}
+\resumeSubHeadingListStart
+
+  \resumeSubheading
+    {National Science \& Technology Scholarship \footnotesize{}}{Feb. 2020 -- Feb. 2026}
+    {For academic excellence, Full Funding}{}
+
+ \resumeSubheading
+    {UC Berkeley Exchange Scholarship \footnotesize{(GIST)}}{Jan. 2025 -- May. 2025}
+    {Awarded a 20,000,000 KRW merit-based scholarship (8 recipients per year).}{}
+
+\resumeSubHeadingListEnd
+
+% -------------------- SKILLS --------------------
+\section{Skills}
+\resumeSubHeadingListStart
+    \vspace{-4pt} 
+
+    \resumeProjectHeading
+    {\textbf{AI Tools}\vspace{-0.2em}}{Python, PyTorch, JAX, Hugging Face}
+        \vspace{-10pt} 
+
+    \resumeProjectHeading
+    {\textbf{Others}\vspace{-0.2em}}{Linux, Docker, Slurm, CUDA, C++}
+    
+\resumeSubHeadingListEnd
+
+\end{document}

@@ -1,0 +1,6 @@
+cv/*.aux
+cv/*.fdb_latexmk
+cv/*.fls
+cv/*.log
+cv/*.out
+CV_revised.zip

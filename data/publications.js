@@ -53,29 +53,13 @@ const sitePublications = [
     },
     {
         status: "IEEE Access 2025",
-        title: "Transfer Learning for Photovoltaic Power Forecasting with a Large Dataset and Model",
-        authors: "Seongho Park, Sowon Choi, Donguk Yang, <strong>Doyoon Kim</strong>, Heesun No, Kyubin Lee",
+        title: "Transfer Learning for Photovoltaic Power Forecasting Across Regions Using Large-Scale Datasets",
+        authors: "Seongho Bak, Sowon Choi, Donguk Yang, <strong>Doyoon Kim</strong>, Heeseon Rho, Kyoobin Lee",
         links: [
             { type: "Paper", url: "https://ieeexplore.ieee.org/document/11086606/keywords#keywords" },
             { type: "Code", url: "https://github.com/gist-ailab/transfer-learning-PV-forecasting" }
         ],
         type: "published"
-    },
-    {
-        status: "IEEE Lanman Accepted",
-        title: "Framework for Vendor Independent SOHO Cloud Management System for Integrating AI Services",
-        authors: "Suman Pandey, <strong>Doyoon Kim</strong>, Pawan K. Tiwari",
-        links: [
-            { type: "Paper", url: "https://drive.google.com/file/d/1p4GqVA6mgWSBXr6qR_U2peYn031eQPu8/view?usp=drive_link" }
-        ],
-        type: "published"
-    },
-    {
-        status: "In Preparation",
-        title: "Mamba-VLA: Layerwise Distillation for Mamba-based Vision-Language-Action Models",
-        authors: "Seongho Park, Taewon Kim, Junhyeong Lee, <strong>Doyoon Kim</strong>, Kyubin Lee",
-        links: [],
-        type: "in-prep"
     },
     // {
     //     status: "In Preparation",

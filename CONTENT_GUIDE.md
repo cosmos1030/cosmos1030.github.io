@@ -103,6 +103,17 @@ const siteProjects = [
 ];
 ```
 
+### 5. CV 수정 (`cv/cv.tex`)
+
+CV는 LaTeX 소스(`cv/cv.tex`)에서 PDF(`cv/cv.pdf`)로 빌드하고, 상단 메뉴의 **CV** 링크가 그 PDF를 열어요.
+논문·특허·뉴스를 추가하면 `data/publications.js`와 함께 `cv/cv.tex`의 Publications/Patent도 같이 고쳐 주세요.
+
+```bash
+cd cv && latexmk -pdf cv.tex   # cv.pdf 재생성 (빌드 부산물은 .gitignore 처리됨)
+```
+
+`cv.tex`와 `cv.pdf`를 둘 다 커밋해야 사이트에 반영돼요.
+
 ## 🚀 수정 후 확인하기
 
 1. 파일 저장
