@@ -5,6 +5,10 @@ const siteNews = [
     },
     {
         date: "Nov. 2026",
+        content: '📜 Korean patent registered based on our RLC 2025 Workshop paper <em><a href="https://arxiv.org/pdf/2507.02910">Causal-Paced Deep Reinforcement Learning</a></em>: <em>Task-Prioritized Reinforcement Learning Method and System Based on Structural Differences</em>.'
+    },
+    {
+        date: "Nov. 2026",
         content: '📝 Co-authored paper accepted to <strong>CoRL 2026 Workshop (CSIR)</strong>: <em><a href="https://arxiv.org/abs/2611.02177">ANCHOR: KL-Anchored Adaptation for Stable Offline-to-Online RL</a></em>.'
     },
     {
@@ -21,7 +25,7 @@ const siteNews = [
     },
     {
         date: "Jul. 2025",
-        content: '📝 Co-authored paper accepted to <strong>RLC 2025 Workshop (CausalRL)</strong>: <em><a href="https://arxiv.org/pdf/2507.02910">Causal-Paced Deep Reinforcement Learning</a></em>.'
+        content: '📝 Co-authored paper accepted as an <strong>Oral</strong> at <strong>RLC 2025 Workshop (CausalRL)</strong>: <em><a href="https://arxiv.org/pdf/2507.02910">Causal-Paced Deep Reinforcement Learning</a></em>.'
     },
     {
         date: "May. 2025",
