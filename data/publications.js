@@ -20,6 +20,15 @@ const sitePublications = [
         type: "published"
     },
     {
+        status: "NeurIPS 2026 Workshop (OPT)",
+        title: "Closure Masks for Hardware-Compatible 2:4 Sparse Muon",
+        authors: "<strong>Doyoon Kim</strong>, Namhoon Lee",
+        links: [
+            { type: "Paper", url: "https://openreview.net/forum?id=2UXrES8YZk" }
+        ],
+        type: "published"
+    },
+    {
         status: "ICML 2026 Workshop (CATS)",
         title: "On-Policy Adaptation Mitigates Hyperparameter-Sensitive Forgetting in Vision-Language Models",
         authors: "<strong>Doyoon Kim</strong>*, Ziyang Wu*, Jingfeng Yang, Yi Ma",
