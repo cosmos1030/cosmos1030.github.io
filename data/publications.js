@@ -54,7 +54,7 @@ const sitePublications = [
     {
         status: "IEEE Access 2025",
         title: "Transfer Learning for Photovoltaic Power Forecasting Across Regions Using Large-Scale Datasets",
-        authors: "Seongho Bak, Sowon Choi, Donguk Yang, <strong>Doyoon Kim</strong>, Heeseon Rho, <a href=\"https://ailab.gist.ac.kr/\" target=\"_blank\">Kyoobin Lee</a>",
+        authors: "Seongho Bak, Sowon Choi, Donguk Yang, <strong>Doyoon Kim</strong>, Heeseon Rho, <a href=\"https://ailab.gist.ac.kr/members/lee-kyoobin/\" target=\"_blank\">Kyoobin Lee</a>",
         links: [
             { type: "Paper", url: "https://ieeexplore.ieee.org/document/11086606/keywords#keywords" },
             { type: "Code", url: "https://github.com/gist-ailab/transfer-learning-PV-forecasting" }
