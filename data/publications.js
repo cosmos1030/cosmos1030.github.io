@@ -5,7 +5,8 @@ const sitePublications = [
         title: "Trust-Region On-Policy Sparse Optimization for Pruning Reasoning Language Models",
         authors: "<strong>Doyoon Kim</strong>, Donghyun Oh, <a href=\"https://riasok.github.io/\" target=\"_blank\">Minjae Oh</a>, <a href=\"https://yohanjo.github.io/\" target=\"_blank\">Yohan Jo</a>, <a href=\"https://namhoonlee.github.io/\" target=\"_blank\">Namhoon Lee</a>",
         links: [
-            { type: "Paper", url: "https://openreview.net/forum?id=9Ix4QDYm6c" }
+            { type: "Paper", url: "https://arxiv.org/abs/2612.33368" },
+            { type: "OpenReview", url: "https://openreview.net/forum?id=9Ix4QDYm6c" }
         ],
         type: "published"
     },
