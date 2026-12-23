@@ -1,7 +1,7 @@
 const siteNews = [
     {
         date: "Dec. 2026",
-        content: '🎉 First-authored paper accepted to <strong>ICLR 2027</strong>: <em><a href="https://openreview.net/forum?id=9Ix4QDYm6c">Trust-Region On-Policy Sparse Optimization for Pruning Reasoning Language Models</a></em>.'
+        content: '🎉 First-authored paper accepted to <strong>ICLR 2027</strong>: <em><a href="https://arxiv.org/abs/2612.33368">Trust-Region On-Policy Sparse Optimization for Pruning Reasoning Language Models</a></em>.'
     },
     {
         date: "Nov. 2026",
